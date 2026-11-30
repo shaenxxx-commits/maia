@@ -1,5 +1,5 @@
 # MAIA — RUNTIME
-Обновлён: 2026-11-29
+Обновлён: 2026-12-01
 Обновляет: КОНЦЕПТ после аудита / УЧ после значимой сессии
  
 ⚠️ Полная картина расхождений документ/реальность за 2026-07 →
@@ -228,6 +228,10 @@ Fallback: nvidia/nemotron-nano-9b-v2:free
 относится к OpenRouterAgent (/process заблокирован).)
  
 free_model_daily_requests = 1000/сутки — подтверждённый факт из API.
+
+Счёт: по слову Архитектора около $6 (28.11); по прежним записям
+разовая покупка $10. Зависит ли бесплатный лимит 1000 запросов в
+сутки от остатка на счёте — не проверено.
  
 ✅ ИСПРАВЛЕНО (2026-10-02): default-slug класса OpenRouterAgent в
 nc_core.py указывал на мёртвый "openai/gpt-oss-20b:free", fallback-
@@ -668,6 +672,15 @@ Enrich (у Analyzer свой журнал ошибок внутри). Запус
 все success). За 17–26.11 ошибок сборщиков не было (Error Logger
 — 0 запусков за 9 суток). НЕ ПРОВЕРЕНО: срабатывание журнала на
 реальной ошибке сборщика.
+
+### POST — потребитель базы MAIA (read-only)
+POST (пилот, ~/post, публикации пока только Telegram, по слову
+Архитектора) читает базу скриптом get-digest.sh через docker exec
+maia-db psql: digest_log JOIN incoming_messages; поля digest_log.d,
+article_id, kind, payload (score, title, url); incoming_messages.id,
+source, raw_text, meta->'groq' (reason, tags); в базу POST ничего
+не пишет; при изменении этих таблиц и ключей POST сломается молча;
+контракт POST: docs/maia-input-contract.md в репозитории POST.
 
 ## ДРУГИЕ ИСТОЧНИКИ
  
