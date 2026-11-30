@@ -23,6 +23,7 @@ RUNTIME.md, DECISIONS.md); замер enrichment выполнен 26.10.
 | DECISIONS.md | История | Решения и обоснования, матрица прав на документы | [DECISIONS.md](https://github.com/shaenxxx-commits/maia/blob/main/DECISIONS.md) |
 | ROADMAP.md | План | Этапы и приоритеты | [ROADMAP.md](https://github.com/shaenxxx-commits/maia/blob/main/ROADMAP.md) |
 | PROMPTS_CHAT_LAUNCH.md | Роли | Промпты и порядок запуска чатов | [PROMPTS_CHAT_LAUNCH.md](https://github.com/shaenxxx-commits/maia/blob/main/PROMPTS_CHAT_LAUNCH.md) |
+| GUILD_CHARTER.md | Устав | Публичный устав гильдии, нормативный | [GUILD_CHARTER.md](https://github.com/shaenxxx-commits/maia/blob/main/GUILD_CHARTER.md) |
 | AUDIT_2026-09-ФАНТОМЫ.md | Диагностика | Читать перед задачами с БД, n8n, nc_core.py, forwarder, credentials | [AUDIT_2026-09-ФАНТОМЫ.md](https://github.com/shaenxxx-commits/maia/blob/main/AUDIT_2026-09-%D0%A4%D0%90%D0%9D%D0%A2%D0%9E%D0%9C%D0%AB.md) |
 | AUDIT_2026-07.md | Снимок | Исторический аудит 2026-07, не обновляется | [AUDIT_2026-07.md](https://github.com/shaenxxx-commits/maia/blob/main/AUDIT_2026-07.md) |
 | CONFIG_PLAN_v1.5.md | Конфигурация | Конфигурация Claude-слоёв проекта | [CONFIG_PLAN_v1.5.md](https://github.com/shaenxxx-commits/maia/blob/main/CONFIG_PLAN_v1.5.md) |
@@ -59,7 +60,7 @@ claude.ai Projects не является обязательным зеркало
 (решение Архитектора, DECISIONS.md, 2026-10-15); его использование
 не определено.
 
-Last synced from server: 2026-11-29
+Last synced from server: 2026-11-30
 (обновлять датой при каждом цикле синхронизации)
 
 ## Смежные проекты
