@@ -751,6 +751,47 @@ perpetual non-exclusive license, 23 Nov 2026); чисел с нулём вхож
 число найдено, лицензия и штамп совпали. Не доказывает: верность
 пересказа, авторов и организации, работу ссылок.
 
+### Извлечение ссылок из текста статьи (03.12)
+Скрипт ~/card_check/extract_links.py (стандартная библиотека Python;
+запуск: python3 extract_links.py ARXIV_ID [--check]; sha256:
+6d9fd96e7e0309ab297a82a4b1012383dcba88921e1ac822bfdfda2b7f81fa02;
+импортирует классы из check_card.py, сам check_card.py не менялся —
+sha256 4e199ebfb2a1be796ba2c42a7968c6b5ee2d12a7fe0d7a8ab74fb49296ba3622).
+Получает https://arxiv.org/html/{id} (User-Agent "maia-research-probe
+(read-only, low volume)", пауза не меньше 4 секунд к arxiv.org и не
+меньше 2 секунд к остальным сайтам, без ключей), делит ссылки по
+положению (HEADER, BODY, REFS), исключает служебные ссылки arXiv и
+LaTeXML, creativecommons.org, переносит DOI и arXiv-ссылки в счётчики,
+адреса почты выводит только как домен; даёт подсказку метки
+(СТРАНИЦА АВТОРОВ?, КОД?, ДАННЫЕ?, НЕЯСНО в тексте; УПОМЯНУТО в списке
+литературы); с ключом --check проверяет ссылки запросом GET и
+репозитории GitHub через API (число записей в корне, есть ли файлы
+кода); пишет ~/card_check/links_{id}.json (права 600).
+Результаты на десяти статьях (отчёт АДМ 03.12, 17 GET к arxiv.org
+из 20 и 10 внешних GET/API из 40): страница авторов найдена (GET 200)
+у 2611.31511 (adrrp.github.io/vla-ood-robustness, BODY/HEADER 4/5,
+REFS 0), 2611.31954 (lin0e0.github.io/TauPrune-VLA/, 1/1, REFS 0) и
+2611.33162 (multinet.ai, GET 200); репозиторий авторов с файлами кода
+проверен API (200) у 2611.33162 (github.com/ManifoldRG/MultiNet-v2.0,
+6/7, REFS 0, в корне 41 запись, GET страницы Errno 104 Connection reset
+by peer) и 2611.31442 (github.com/pelloran-inc/pelloran-safety-lens,
+2/2, GET 200, в корне 20 записей); не проверен API 2611.31794
+(github.com/microsoft/agent-lightning в BODY, 4/5, REFS 6, подсказка
+НЕЯСНО); в BODY и HEADER нет ссылок на код или страницу авторов у
+2611.31271 (0/0, REFS 26), 2611.33160 (0/0, REFS 20), 2611.31873
+(2/2 только mailto, REFS 24), 2611.31938 (0/0, REFS 2), 2611.28483
+(0/0, REFS 18).
+Ограничения (подсказки — только подсказки; метку ставит модель,
+проверяет автоматика и человек): подсказка путает код и страницу при
+близких словах (33162 получил СТРАНИЦА АВТОРОВ? при окне "Code:" и
+"Project page:"); служебные ссылки раздела "NeurIPS Paper Checklist"
+попадают в BODY (33162); одна запись списка литературы может дать две
+строки из-за кодирования пробела ([71] в 33160: %20 и \%20); для
+репозиториев из REFS API не запрашивался.
+Файлы в ~/card_check/: check_card.py, check_card_v1.py,
+check_card_v2_backup.py, extract_links.py, quotes.json, quotes_v1.json,
+links_*.json (10 файлов, права 600).
+
 ## ДРУГИЕ ИСТОЧНИКИ
  
 Telegram forwarder — реально работают 2 из 7 каналов:
