@@ -1,5 +1,5 @@
 # MAIA — RUNTIME
-Обновлён: 2026-12-03
+Обновлён: 2026-12-06
 Обновляет: КОНЦЕПТ после аудита / УЧ после значимой сессии
  
 ⚠️ Полная картина расхождений документ/реальность за 2026-07 →
@@ -160,7 +160,7 @@ find по критерию (каталоги ≠ 700, файлы ≠ 600, вла
  
 ## КОНТЕЙНЕРЫ
  
-Docker показывает 12 контейнеров, 6 активных.
+Docker показывает 12 контейнеров, 7 активных (docker ps -a, 04.12): nc_glances, maia-core-v2, maia-db, n8n, maia-lab-sentinel, maia-forwarder, portainer; остановлены (Exited, 2 months ago): LibreChat, rag_api, vectordb, chat-mongodb, chat-meilisearch.
  
 Активны:
 maia-db        — PostgreSQL 15.17 · порт 5432
@@ -193,8 +193,7 @@ nc_glances     — веб-мониторинг хоста, порт только
   vectordb, rag_api, chat-mongodb, chat-meilisearch (зависимости
     LibreChat)
  
-portainer — контейнера нет; том portainer_data остался без
-  контейнера (13.10), судьба тома не решена.
+portainer — контейнер СУЩЕСТВУЕТ и работает (docker ps -a 04.12: Up 2 hours, создан 7 months ago); запись «контейнера нет» от 13.10 устарела; назначение не выяснялось.
 maia-grafana — удалена (см. DECISIONS.md, 2026-06-14).
  
 ## ПУТИ
@@ -359,6 +358,15 @@ Digest db91cbc9, Error Logger 744e03f1, Pulse 93dc2c77, cs.AI
 0478e0ec; MAIA Map, OpenAlex TEST-FAIL, TEST error source,
 CoinGecko, HackerNews — active=False). Новых workflow нет.
 
+### Срез 27.11-04.12 (04.12.2026, АДМ, только чтение)
+Хост: date 04.12 03:52 EET, uptime 1:49. Диски: / 98G, занято 58G, свободно 36G (63%); /mnt/shared 448G, занято 269G, свободно 180G (60%). maia-map.service active (running) с 02:05 EET; maia-watchdog.timer active (waiting).
+Workflow (n8n API GET): 13 всего, 8 active=True, 5 active=False (MAIA Map, OpenAlex TEST-FAIL, TEST error source, CoinGecko, HackerNews), новых нет. versionId = activeVersionId у всех активных; совпадают с эталоном 16.11 (Pulse 93dc2c77, Digest db91cbc9, cs.AI 5a9a095a, cs.LG 1780c6f8, GitHub 034703bc, Error Logger 744e03f1, OpenAlex Enrich 0478e0ec), кроме Analyzer: a6da61ec-3f78-4fac-9040-fb295c2f99e9 (см. «Очередь Analyzer с 16.11»).
+Запуски 26.11-04.12 (API отдаёт глубину до 20-21.11), success/error/crashed: Analyzer по суткам 26.11 9/0/0, 27.11 47/0/0, 28.11 36/0/0, 29.11 21/0/0, 30.11 19/0/1, 01.12 11/0/0, 02.12 25/0/0, 03.12 23/0/0, 04.12 12/0/1. Сборщики (cs.AI, cs.LG, GitHub одинаково): 27.11 6, 28.11 5, 29.11 2, 30.11 2, 02.12 2, 03.12 3, 04.12 2, ошибок 0, запусков за 26.11 и 01.12 нет (время работы хоста плавает, причина не устанавливалась). Digest и Pulse: запуски каждые сутки, error 0. OpenAlex Enrich: каждые сутки, error 0.
+failures: 44 строки, max id 65 (id 62 отсутствует). После 26.11: id 61 (02.12 03:15, analyzer_openrouter, 503), id 63 и 65 (03.12 22:48 и 23:03, analyzer_parse, «Body error: The operation was aborted»), id 64 (03.12 22:48, analyzer_openrouter, 400). Ошибок сборщиков и OpenAlex Enrich после 26.11 нет.
+pulse_log: последняя строка id 28, d 2026-12-03, sent. digest_log: выпуски top по 15 sent каждый день 26.11-03.12; 30.11 дополнительно probe, 5 sent.
+incoming_messages, pending_review на 04.12: arxiv_cs_ai 13565 (max received_at 03.12 15:00 UTC; всего строк 18808), arxiv_cs_lg 15979 (03.12 15:00 UTC; 20111), github_trending 2414 (04.12 01:00 UTC; 3431), cointelegraph 246, одна запись с source вида числового chat_id (длина 14, received_at 25.11), в документах ранее не описана.
+Git docs/: HEAD = origin/main = 63858c4, status пуст.
+
 ### "1 из 5" — исправлено (2026-10-01/02)
 Parse and Build SQL теперь обрабатывает все 5 items батча.
  
@@ -400,6 +408,7 @@ failures» — 27745→id 16, 27768→id 17. Вердикт: РАБОТАЕТ.
   2) 16.11 2 cs.AI + 1 cs.LG + 2 GitHub (cs.AI голодал, все слоты
      занимал cs.LG): a850f62a → 0842dc06-6105-4fa3-9bc9-9a42a44df43a.
 Итог: versionId = activeVersionId = 0842dc06-..., active=True.
+⚠️ 29.11 (updatedAt 2026-11-29T16:07:49Z) versionId Analyzer изменён на a6da61ec-3f78-4fac-9040-fb295c2f99e9 (active=True, activeVersionId равен ему). [СО СЛОВ Архитектора] он перетащил узел в окне n8n и подтвердил публикацию; логика не менялась. Командой (сравнением с копией) не проверено; запусков с error нет.
 Запуск 28804 (15.11 22:45 UTC): 5 записей, 2/1/2. НЕ измерено:
 соотношение на 3+ запусках; поведение при опустошении пула.
 Скрипты: ~/analyzer_queue_split.py (sha256
@@ -529,6 +538,7 @@ Workflow «MAIA Digest», id AFNTI7dZuu2RNF6b, versionId
 9396c0bb27af402474eb9cd456f09f066549d7f3c554b3d121afff063dcc2e3d,
 407 строк / 22815 байт), POST через Python (L7), без активации.
 Credentials: Postgres Vf0XETwZzK1j2um6, Telegram VfyxOKPqufFLW88j.
+⚠️ 04.12: живой versionId = activeVersionId = db91cbc9-4d32-4cdc-9c6e-70feaf092ed6 (updatedAt 2026-11-10T11:35:21Z); 60a2671d-... выше — версия создания 10.11, история.
 
 Схема: триггер каждые 30 минут; выпуск раз в сутки при первом
 запуске после 09:00 Europe/Kyiv, если за сегодня нет sent-строк;
@@ -791,6 +801,13 @@ by peer) и 2611.31442 (github.com/pelloran-inc/pelloran-safety-lens,
 Файлы в ~/card_check/: check_card.py, check_card_v1.py,
 check_card_v2_backup.py, extract_links.py, quotes.json, quotes_v1.json,
 links_*.json (10 файлов, права 600).
+
+### Проверка карточек партий 1 и 2 и сверка с OpenAlex (05-06.12)
+Способ (АДМ): одноразовый Python через stdin, по одному GET на статью к arxiv.org/html, проверки через функции check_card.py (сам не менялся, sha256 4e199ebfb2a1be796ba2c42a7968c6b5ee2d12a7fe0d7a8ab74fb49296ba3622). quotes.json: sha256 49810217f239...5f03 (до 05.12, копия quotes_v2_backup.json) → 348168e8401becf2a6335e7109cb22f47b0df6615620af90a80d8405415f02ef (после партии 1, копия quotes_v3_backup.json) → dafebcb18f34a77b3ea4eecde797c6a231ff1b3a54200d7275126f8b4e540a5e (после партии 2).
+Партия 1 (05.12; 31954, 33162, 31442, 31794): цитат 27, FOUND 25, NOT FOUND 2 (33162 №5: в тексте предложение продолжается после запятой, "this" со строчной, регистр; №10: в статье стоит текст ссылки "paperswithcode.com/datasets"); числа найдены все; версия, категория, штамп и лицензия совпали. Шапка: у 31954 индексов привязки нет (организации общим блоком, привязка 1,2 только на странице проекта); у 33162 и 31442 явная; у 31794 один блок под Microsoft Research Asia. В 33162 в тексте статьи "\workshoptitle VLM4RWD", "NeurIPS 2026" не найдено (есть на странице проекта multinet.ai). Страница lin0e0.github.io/TauPrune-VLA/: GET 200, слово «Code» есть, у кнопки нет внешнего адреса. GitHub API: ManifoldRG/MultiNet-v2.0 лицензия MIT, 41 запись в корне, evaluation_harness.py, run_eval.py, play_task.py и gridworld, interface, scorer, mazes есть; pelloran-inc/pelloran-safety-lens AGPL-3.0, 20 записей, scripts, tests, data, lenses, results, README.md, REPRODUCE.md, pyproject.toml есть, первая строка README "# pelloran-safety-lens"; microsoft/agent-lightning MIT, 18 записей, каталог skills.
+Партия 2 (06.12; 31873, 31938, 28483): цитат 29, FOUND 29; числа найдены все, кроме "18.3%" (0 вхождений; число 18.3 найдено, в тексте "18.3 percentage points"). Шапка: 31873 v1 cs.AI 24 Nov 2026, лицензия arXiv.org perpetual non-exclusive license; 31938 v1 cs.AI 24 Nov 2026, CC BY 4.0; 28483 v1 cs.LG 21 Nov 2026, arXiv.org perpetual non-exclusive license. Разделов Limitations, Future work, Discussion нет у 31873 (есть 7 Conclusion) и 31938 (6 Conclusion); у 28483 есть 7 Limitations (подпункты Templates, Exactness, Scope, Side effects, The rule and its audit, Validation is not test, Rounds, Hardware, Cost найдены), 8 Future work, 9 Conclusion. Название раздела 3.2 в 31873: "3.2. Repository Sourcing and Quality-Aware Candidate Mining".
+Урок: внешние чаты брали версию и лицензию из метаданных arXiv (API, OAI) и писали «штамп не виден»; на странице arxiv.org/html штамп и лицензия в шапке видны (проверка АДМ). Данные шапки в карточки берутся только из проверки АДМ.
+OpenAlex (06.12, АДМ): 3 запроса к api.openalex.org (2 пакета по 5 DOI и 1 по адресу страницы), x-ratelimit-remaining 996, 995, 994 из 1000; 3 запроса к arxiv.org/html. Найдены все 10 статей; 31873 и 31938 совпали полностью; у 31954, 31794, 31511, 31271 авторы совпали, организации различаются (см. CARDS_stage1.md); у 31442 и 28483 в OpenAlex организации нет; у 33162 пятый автор Hongda Ren (в шапке Hangliang Ren); 33160 по arXiv DOI не найдена (журнальный DOI 10.59717/ipj.aiplus.2026.100010), найдена по адресу страницы. Гипотеза КОНЦЕПТ (не проверено): часть «ненайденных» в enrichment объясняется тем же.
 
 ## ДРУГИЕ ИСТОЧНИКИ
  
@@ -1298,7 +1315,7 @@ incoming_messages снесён (включая крипто-контент), Coi
 ⚠️ Groq-логика в watchdog.sh — фантом
 ⚠️ maia-lab-sentinel — решение "архивировать" не выполнено
 ⚠️ LibreChat (5 контейнеров) остановлена, судьба томов не решена;
-   том portainer_data без контейнера
+   portainer работает (04.12), назначение не определено
 ⚠️ notify_news_loop/mtime nc_core.py расхождение — не расследовано
 ⚠️ Watchdog: время восстановления варьируется (43с vs ~8 мин)
 ⚠️ Telegram-уведомления watchdog не настроены
