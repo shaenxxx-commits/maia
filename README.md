@@ -61,8 +61,11 @@ claude.ai Projects не является обязательным зеркало
 (решение Архитектора, DECISIONS.md, 2026-10-15); его использование
 не определено.
 
-Last synced from server: 2026-12-12
+Last synced from server: 2026-12-13
 (обновлять датой при каждом цикле синхронизации)
+
+## Публичная витрина
+Сайт «Сверка» (проверяемые карточки статей об ИИ, пробная версия): https://sverka.novacortex-maia.workers.dev. Поправки: https://github.com/novacortex-maia/sverka/issues. Карточки хранятся в CARDS_stage1.md.
 
 ## Смежные проекты
 
