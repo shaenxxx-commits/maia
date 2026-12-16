@@ -1,5 +1,5 @@
 # MAIA — RUNTIME
-Обновлён: 2026-12-13
+Обновлён: 2026-12-16
 Обновляет: КОНЦЕПТ после аудита / УЧ после значимой сессии
  
 ⚠️ Полная картина расхождений документ/реальность за 2026-07 →
@@ -835,6 +835,13 @@ failures: 44 строки, max id 65, строк с id больше 65 нет. p
 Состав топа дайджеста (cs.AI / cs.LG) по дням: 28.11 8/7; 29.11 12/3; 30.11 12/3 (probe 4/1); 01.12 14/1; 02.12 9/6; 03.12 14/1; 04.12 12/3; 05.12 10/5; 06.12 14/1; 07.12 15/0 (probe 2/3); 08.12 14/1; 09.12 14/1; 10.12 14/1; 11.12 10/5. Причина малой доли cs.LG не установлена.
 incoming_messages на 12.12: arxiv_cs_ai pending_review 15909 (всего 21532, max received_at 11.12 13:00 UTC); arxiv_cs_lg 18636 (всего 22958, 11.12 13:00 UTC); github_trending 2364 (всего 3761, 11.12 13:00 UTC); cointelegraph 271 (всего 280, 11.12 17:55 UTC); одна строка pending_review с source вида числового chat_id (received_at 25.11, значение не выводилось).
 docs/: HEAD = origin/main = e6cdfac, status пуст (до этой точки). ~/citation_test/: sample_2026-11-26.csv и result_2026-11-26.csv, sha256 совпали с эталоном.
+
+### Проверка английских карточек CARDS_en.md (15-16.12, АДМ, отчёты MS 31 и MS 33)
+Основание: CARDS_en.md в HEAD 763986e, по одному GET на статью к arxiv.org/html через функции check_card.py (сам не менялся), 10 запросов к arxiv.org во второй проверке (страницы abs и html). Версия на 15.12: 2611.33162 v2 (28 Nov 2026), 2611.31442 v1 (23 Nov), 2611.28483 v2 (09 Dec 2026; в карточке v1), 2611.31511 v1 (23 Nov), 2611.31271 v1 (08 Nov); licence в шапках совпала, кроме 28483 (версия). Цитаты (Claims и Limitations, от трёх слов): 2611.33162 7 из 7, 2611.31442 4 из 4, 2611.31271 5 из 5, 2611.31511 6 FOUND и 1 PARTIAL (формула «\approx 0» в карточке, «≈0» на странице), 2611.28483 по странице v2 0 из 6 (по странице v1 6 из 6; числа 19.95, 41.05, 10.25, 32.86, 1,023,000, 15,845 найдены 4, 7, 3, 4, 7, 3 раза; фраза «Of the 45 single modules» найдена). Числа с нулём вхождений: 28483 (19.95, 41.05, 10.25 на странице v2), 31511 («+0.026» без знака найдено).
+История версий (страницы abs, 16.12): 2611.33162 v1 02 Sep 2026, v2 28 Nov 2026 (Comments: «13 pages, 6 figures, 4 tables. Preprint»); 2611.31442 v1 23 Nov 2026 (Comments: 27 pages, 6 figures, 8 tables, код, линзы, ловушки и данные с DOI архива Zenodo); 2611.28483 v1 21 Nov 2026, v2 09 Dec 2026 (Comments: «34 pages, 10 figures, 14 tables. v2: substantially extended, new co-authors»); 2611.31511 v1 23 Nov 2026 (Comments: «Presented at the CoRL 2026 Workshop on Robot Learning at Deployment (Learn@Deploy)»); 2611.31271 v1 08 Nov 2026 (Comments: «Accepted at NeurIPS 2026 (Position Paper Track). 27 pages, 3 figures»).
+Статья 2611.28483 v2 (текущая страница): аннотация говорит о 82 написанных модулях и росте балла BIG-Bench Hard с 20 до 83; разделы 1-9 (8 Limitations, 9 Conclusion, Availability называется «Code and data availability»); версия v1 остаётся доступной по arxiv.org/html/2611.28483v1 (HTTP 200).
+Прочитано АДМ для сверки пересказов: 2611.31271, Приложение B.1: «most disagreements arise from papers that use CoT within their methods» и «Of the 10 papers GPT-4o labels L3/L4 but the annotator does not, 9 are labelled L0 by the annotator for this reason»; Приложение D: «falls outside the scope of this work». 2611.33162, раздел 7: «part of this gap may be perceptual rather than inferential»; раздел 8 содержит пункт «The discovery finding rests on one mechanism.» 2611.31511, раздел 5.3: «the action expert shows the largest gap between domains, but also higher variance» и объяснение шума первым из десяти шагов flow-matching; абзац «Limitations.» находится в разделе 7 Discussion. 2611.31442: «These absolute counts are small and the observation is correspondingly limited.»
+Состояние: файлы не создавались и не менялись, ~/card_check/ не менялся.
 
 ## ДРУГИЕ ИСТОЧНИКИ
  
