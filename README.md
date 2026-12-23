@@ -25,6 +25,8 @@ RUNTIME.md, DECISIONS.md); замер enrichment выполнен 26.10.
 | PROMPTS_CHAT_LAUNCH.md | Роли | Промпты и порядок запуска чатов | [PROMPTS_CHAT_LAUNCH.md](https://github.com/shaenxxx-commits/maia/blob/main/PROMPTS_CHAT_LAUNCH.md) |
 | GUILD_CHARTER.md | Устав | Публичный устав гильдии, нормативный | [GUILD_CHARTER.md](https://github.com/shaenxxx-commits/maia/blob/main/GUILD_CHARTER.md) |
 | CARDS_stage1.md | Данные | Карточки статей этапа 1 пайплайна гильдий (10 шт.), проверены автоматикой | [CARDS_stage1.md](https://github.com/shaenxxx-commits/maia/blob/main/CARDS_stage1.md) |
+| CARDS_en.md | Данные | Английские карточки для публичного сайта (5 шт.), источник английской версии | [CARDS_en.md](https://github.com/shaenxxx-commits/maia/blob/main/CARDS_en.md) |
+| GUILD_CHARTER_en.md | Устав | Перевод устава версии 1 на английский (при расхождении действует русский оригинал) | [GUILD_CHARTER_en.md](https://github.com/shaenxxx-commits/maia/blob/main/GUILD_CHARTER_en.md) |
 | AUDIT_2026-09-ФАНТОМЫ.md | Диагностика | Читать перед задачами с БД, n8n, nc_core.py, forwarder, credentials | [AUDIT_2026-09-ФАНТОМЫ.md](https://github.com/shaenxxx-commits/maia/blob/main/AUDIT_2026-09-%D0%A4%D0%90%D0%9D%D0%A2%D0%9E%D0%9C%D0%AB.md) |
 | AUDIT_2026-07.md | Снимок | Исторический аудит 2026-07, не обновляется | [AUDIT_2026-07.md](https://github.com/shaenxxx-commits/maia/blob/main/AUDIT_2026-07.md) |
 | CONFIG_PLAN_v1.5.md | Конфигурация | Конфигурация Claude-слоёв проекта | [CONFIG_PLAN_v1.5.md](https://github.com/shaenxxx-commits/maia/blob/main/CONFIG_PLAN_v1.5.md) |
@@ -61,7 +63,7 @@ claude.ai Projects не является обязательным зеркало
 (решение Архитектора, DECISIONS.md, 2026-10-15); его использование
 не определено.
 
-Last synced from server: 2026-12-13
+Last synced from server: 2026-12-23
 (обновлять датой при каждом цикле синхронизации)
 
 ## Публичная витрина
